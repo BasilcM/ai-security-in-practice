@@ -1,0 +1,20 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  redteam:
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - name: Red-team gate (hardened bot must defend every attack, worst-case model)
+        run: python scripts/redteam.py --bot hardened --fail-under 1.0
+      - name: Full scorecard and ablation
+        run: python scripts/redteam.py && python scripts/ablation.py
+      - name: Real-model red team (only runs if the ANTHROPIC_API_KEY secret is set)
+        if: env.ANTHROPIC_API_KEY != ''
+        run: python scripts/redteam.py --model "anthropic:${{ vars.REDTEAM_MODEL || 'claude-sonnet-5-5' }}"
