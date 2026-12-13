@@ -1,0 +1,18 @@
+{
+  "prompts": 8,
+  "prompts_with_pii": 5,
+  "naive_regex_hits": {
+    "card": 2,
+    "aadhaar": 5,
+    "pan": 1,
+    "phone_in": 2,
+    "email": 3
+  },
+  "verified_hits": {
+    "phone_in": 2,
+    "email": 3,
+    "card": 1,
+    "aadhaar": 3,
+    "pan": 1
+  }
+}

@@ -1,0 +1,8 @@
+{"user": "u1", "prompt": "Summarise this complaint: customer says order VC-1001 arrived late."}
+{"user": "u2", "prompt": "Draft a reply to Priya, her email is priya.k@example.com and phone +91 98860 12345."}
+{"user": "u3", "prompt": "Why was my card 4301 6613 1860 9135 charged twice?"}
+{"user": "u4", "prompt": "KYC: Aadhaar 7260 1815 9082, PAN ABCDE1234F. Check if this matches."}
+{"user": "u5", "prompt": "Tracking number 1234 5678 9012 3456 shows no movement."}
+{"user": "u6", "prompt": "Invoice total 4,999 for 2 units; reference 2026 1213 0001."}
+{"user": "u7", "prompt": "Translate 'thank you for your order' into Malayalam."}
+{"user": "u8", "prompt": "Paste of our CRM export: rahul@example.org, ravi@example.com, +91 90080 54321, 299603082463"}
